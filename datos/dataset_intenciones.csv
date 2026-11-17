@@ -1,0 +1,206 @@
+texto,intencion
+Hola,saludo
+Buenas tardes,saludo
+Buenos dias,saludo
+Hola buenas,saludo
+Que tal,saludo
+Hola! necesito ayuda,saludo
+Buenas noches,saludo
+"Hola, alguien me puede ayudar?",saludo
+"Hola, quisiera preguntar algo",saludo
+"Hey, hola",saludo
+Buen dia,saludo
+"Hola, esta alguien ahi?",saludo
+"Hola, soy nueva por aqui",saludo
+Que onda,saludo
+Hola buenas tardes como estan,saludo
+Hola disculpen la hora,saludo
+Hola! primera vez que les escribo,saludo
+"Buenas, tengo unas dudas",saludo
+Hola equipo de Seoul Glow,saludo
+"Hola, me pueden atender?",saludo
+"Hola, una pregunta rapida",saludo
+"Hola, como estan?",saludo
+"Buenas tardes, tengo una consulta",saludo
+"Hola, espero esten bien",saludo
+Hola a todos,saludo
+Que rutina me recomiendan para piel grasa?,consultar_rutina
+Cual seria una buena rutina para piel seca?,consultar_rutina
+"Tengo piel mixta, que rutina me sugieren?",consultar_rutina
+Que pasos debo seguir en mi rutina de skincare?,consultar_rutina
+"Mi piel es sensible, que rutina me recomiendan?",consultar_rutina
+Necesito una rutina coreana basica,consultar_rutina
+Como armo una rutina de 5 pasos?,consultar_rutina
+Que rutina es buena para piel con acne?,consultar_rutina
+Recomiendenme una rutina para piel normal,consultar_rutina
+Que orden debo seguir para aplicar mis productos?,consultar_rutina
+"Tengo piel grasa y con poros abiertos, que rutina me sirve?",consultar_rutina
+Cual es la rutina de dia y cual la de noche?,consultar_rutina
+Que productos necesito para empezar una rutina coreana?,consultar_rutina
+"Mi piel es mixta con zona T grasosa, que rutina me conviene?",consultar_rutina
+"Necesito una rutina simple, no tengo mucho tiempo",consultar_rutina
+Que rutina recomiendan para piel seca y sensible?,consultar_rutina
+Como debo cuidar mi piel en las mananas?,consultar_rutina
+Que pasos lleva el skincare coreano?,consultar_rutina
+"Tengo piel madura, que rutina me sugieren?",consultar_rutina
+"Cual es el orden correcto, tonico o serum primero?",consultar_rutina
+Que rutina nocturna me recomiendan?,consultar_rutina
+Necesito ayuda armando mi rutina desde cero,consultar_rutina
+"Mi piel es grasa pero se reseca en invierno, que hago?",consultar_rutina
+Que rutina minimalista me recomiendan?,consultar_rutina
+Cuantos pasos deberia tener mi rutina diaria?,consultar_rutina
+Que rutina va bien con piel propensa a brotes?,consultar_rutina
+Recomiendenme pasos para piel deshidratada,consultar_rutina
+Como organizo mi rutina de skincare coreano?,consultar_rutina
+Que rutina es ideal si tengo piel mixta a grasa?,consultar_rutina
+Necesito una rutina para piel sensible y con rojez,consultar_rutina
+Para que sirve la niacinamida?,consultar_ingredientes
+El retinol se puede usar de dia?,consultar_ingredientes
+Que hace el acido hialuronico?,consultar_ingredientes
+Es seguro usar vitamina C con niacinamida?,consultar_ingredientes
+Que beneficios tiene el centella asiatica?,consultar_ingredientes
+El acido salicilico sirve para el acne?,consultar_ingredientes
+Que es el snail mucin y para que sirve?,consultar_ingredientes
+Puedo mezclar retinol con acido glicolico?,consultar_ingredientes
+Que hace el extracto de te verde en skincare?,consultar_ingredientes
+El colageno en crema realmente funciona?,consultar_ingredientes
+Que ingredientes debo evitar si tengo piel sensible?,consultar_ingredientes
+Para que sirve el acido azelaico?,consultar_ingredientes
+El peptide complex que beneficios da?,consultar_ingredientes
+Que hace la ceramida en los hidratantes?,consultar_ingredientes
+Es bueno el AHA para piel seca?,consultar_ingredientes
+Que diferencia hay entre BHA y AHA?,consultar_ingredientes
+El aceite de rosa mosqueta sirve para cicatrices?,consultar_ingredientes
+Para que sirve el extracto de manzanilla?,consultar_ingredientes
+El acido kojico aclara manchas?,consultar_ingredientes
+Que hace el panthenol en los productos?,consultar_ingredientes
+Es seguro usar retinol si estoy embarazada?,consultar_ingredientes
+Que ingredientes ayudan con el enrojecimiento?,consultar_ingredientes
+El zinc PCA para que sirve?,consultar_ingredientes
+Que beneficios tiene el aceite de semilla de uva?,consultar_ingredientes
+El bakuchiol es un sustituto real del retinol?,consultar_ingredientes
+Para que sirve el acido lactico?,consultar_ingredientes
+Que hace la manteca de karite en los labiales?,consultar_ingredientes
+El extracto de regaliz aclara la piel?,consultar_ingredientes
+Que ingredientes son buenos para poros dilatados?,consultar_ingredientes
+Es bueno combinar vitamina C con protector solar?,consultar_ingredientes
+Cuanto cuesta el serum de niacinamida?,consultar_precio
+Cual es el precio del protector solar?,consultar_precio
+Cuanto sale la mascarilla de arcilla?,consultar_precio
+Que precio tiene el tonico de centella?,consultar_precio
+Cuanto cuesta el kit de rutina completa?,consultar_precio
+Hay descuento en el limpiador de arroz?,consultar_precio
+Cuanto cuesta el hidratante de acido hialuronico?,consultar_precio
+Que precio manejan en el serum de vitamina C?,consultar_precio
+Cuanto sale el paquete de mascarillas?,consultar_precio
+Tienen promocion en el combo de limpieza?,consultar_precio
+Cual es el precio del contorno de ojos?,consultar_precio
+Cuanto cuesta el exfoliante de acido salicilico?,consultar_precio
+Hay descuento si compro varios productos?,consultar_precio
+Que precio tiene el protector solar en gel?,consultar_precio
+Cuanto sale el set de iniciacion coreana?,consultar_precio
+Me pueden decir el precio del serum de retinol?,consultar_precio
+Cuanto cuesta el balsamo limpiador?,consultar_precio
+Tienen oferta en la crema de noche?,consultar_precio
+Que precio tiene el tonico exfoliante?,consultar_precio
+Cuanto sale el paquete de 3 mascarillas?,consultar_precio
+Hay algun codigo de descuento disponible?,consultar_precio
+Que precio tiene el kit para piel grasa?,consultar_precio
+Cuanto cuesta el serum de centella asiatica?,consultar_precio
+Tienen precio especial para clientas frecuentes?,consultar_precio
+Cuanto cuesta el protector solar en spray?,consultar_precio
+Cuanto tarda el envio a Monterrey?,consultar_envio
+Hacen envios a todo Mexico?,consultar_envio
+Cuanto cuesta el envio?,consultar_envio
+Cuanto tiempo tarda en llegar mi pedido?,consultar_envio
+Hacen envio internacional?,consultar_envio
+Puedo rastrear mi pedido?,consultar_envio
+Cuanto tarda el envio a CDMX?,consultar_envio
+Tienen envio gratis desde cierto monto?,consultar_envio
+Que paqueteria usan para enviar?,consultar_envio
+Cuanto tarda en llegar a Guadalajara?,consultar_envio
+Hacen entregas el fin de semana?,consultar_envio
+Cual es el tiempo estimado de entrega?,consultar_envio
+Puedo recoger mi pedido en tienda?,consultar_envio
+Hacen envios a Estados Unidos?,consultar_envio
+Cuanto cuesta el envio express?,consultar_envio
+Mi pedido ya salio de bodega?,consultar_envio
+Cuanto tiempo tarda en llegar a provincia?,consultar_envio
+Tienen numero de guia para rastrear?,consultar_envio
+Hacen envios los domingos?,consultar_envio
+Cuanto tarda en procesarse mi pedido antes de enviarse?,consultar_envio
+Puedo cambiar la direccion de envio?,consultar_envio
+Que pasa si no estoy cuando llega el paquete?,consultar_envio
+Tienen envio el mismo dia?,consultar_envio
+Cuanto cuesta enviar a Cancun?,consultar_envio
+Hacen envios a zonas rurales?,consultar_envio
+Quiero hacer un cambio de mi pedido 482913,soporte_posventa
+"Mi pedido llego danado, que hago?",soporte_posventa
+Quiero devolver un producto que no me gusto,soporte_posventa
+Puedo cambiar un producto por otro?,soporte_posventa
+Mi pedido 391028 no ha llegado,soporte_posventa
+Recibi el producto equivocado,soporte_posventa
+Como solicito un reembolso?,soporte_posventa
+Mi pedido llego incompleto,soporte_posventa
+Quiero cancelar mi pedido 220456,soporte_posventa
+"Compre el producto equivocado, puedo cambiarlo?",soporte_posventa
+El empaque llego roto,soporte_posventa
+Quiero reportar un problema con mi orden,soporte_posventa
+Mi pedido 558102 sigue sin salir de bodega,soporte_posventa
+Puedo cambiar el serum que compre por el de otro tipo de piel?,soporte_posventa
+No recibi factura de mi compra,soporte_posventa
+"Mi pedido se cancelo solo, que paso?",soporte_posventa
+Quiero una nota de credito en vez de reembolso,soporte_posventa
+El producto que recibi esta vencido,soporte_posventa
+Puedo regresar un producto abierto?,soporte_posventa
+Mi numero de pedido es 674521 y no llega,soporte_posventa
+Quiero reportar que el producto vino sin sello de seguridad,soporte_posventa
+Necesito ayuda con mi pedido 103847,soporte_posventa
+Compre dos del mismo producto por error,soporte_posventa
+Como hago una devolucion?,soporte_posventa
+Mi pedido 902331 tiene un producto faltante,soporte_posventa
+"Gracias, hasta luego",despedida
+Muchas gracias por la ayuda,despedida
+"Perfecto, gracias",despedida
+"Ya quedo, muchas gracias",despedida
+"Gracias, eso era todo",despedida
+"Nos vemos, gracias",despedida
+"Listo, gracias por todo",despedida
+"Muy amables, hasta pronto",despedida
+"Gracias, que tengan buen dia",despedida
+"Perfecto, era todo lo que necesitaba",despedida
+Gracias por la informacion,despedida
+"Ok gracias, adios",despedida
+"Gracias, bye",despedida
+"Muchisimas gracias, hasta luego",despedida
+"Todo claro, gracias",despedida
+"Gracias, nos vemos luego",despedida
+"Eso es todo, gracias",despedida
+Gracias por su tiempo,despedida
+"Vale, gracias por todo",despedida
+"Ya con esto me quedo claro, gracias",despedida
+Cual es la capital de Francia?,fallback
+Quiero cancelar mi contrato de telefonia,fallback
+Me puedes ayudar con mi tarea de matematicas?,fallback
+Que clima hace hoy?,fallback
+Cuanto es 25 por 4?,fallback
+Recomiendame una pelicula,fallback
+Sabes cocinar pasta?,fallback
+Quien gano el mundial pasado?,fallback
+Me ayudas a escribir un correo para mi jefe?,fallback
+Cual es la mejor laptop para programar?,fallback
+Que hora es en Tokio?,fallback
+Puedes ayudarme con mi curriculum?,fallback
+Cual es el significado de la vida?,fallback
+Que opinas de la bolsa de valores?,fallback
+Me recomiendas un libro?,fallback
+Como se dice gracias en japones?,fallback
+Puedes resolver esta ecuacion?,fallback
+Que partido politico es mejor?,fallback
+Sabes de mecanica automotriz?,fallback
+Me ayudas con mi presupuesto mensual?,fallback
+Cual es la capital de Peru?,fallback
+Puedes traducir esto al ingles?,fallback
+Que opinas del nuevo telefono que salio?,fallback
+Ayudame a planear un viaje a Europa,fallback
+Cual es tu serie favorita?,fallback

@@ -1,0 +1,116 @@
+[
+  {
+    "usuario": "Hola buenas tardes",
+    "imagen": null,
+    "intencion": "saludo",
+    "confianza_intencion": 0.9983558500198338,
+    "entidades": {},
+    "info_imagen": null,
+    "bot": "Hola, soy el asistente virtual de Seoul Glow. Puedo ayudarte con rutinas, ingredientes, precios, envios y cambios. En que te ayudo?"
+  },
+  {
+    "usuario": "Cuanto cuesta el serum de niacinamida",
+    "imagen": null,
+    "intencion": "consultar_precio",
+    "confianza_intencion": 0.9788223853086215,
+    "entidades": {
+      "producto": "serum",
+      "ingrediente": "niacinamida"
+    },
+    "info_imagen": null,
+    "bot": "El serum cuesta $590 MXN."
+  },
+  {
+    "usuario": "Que hace la mucina de caracol",
+    "imagen": null,
+    "intencion": "consultar_ingredientes",
+    "confianza_intencion": 0.8932325791520699,
+    "entidades": {
+      "ingrediente": "mucina_caracol"
+    },
+    "info_imagen": null,
+    "bot": "Repara, hidrata y da elasticidad; ayuda con marcas leves de acne."
+  },
+  {
+    "usuario": "Mi pedido 482913 llego incompleto",
+    "imagen": null,
+    "intencion": "soporte_posventa",
+    "confianza_intencion": 0.9552769313956445,
+    "entidades": {
+      "numero_pedido": "482913"
+    },
+    "info_imagen": null,
+    "bot": "Ya tengo tu pedido 482913. Cuentame que paso (producto incompleto, cambio o devolucion) y te doy los siguientes pasos; tienes 5 dias desde que lo recibiste para cambios o devoluciones."
+  },
+  {
+    "usuario": "Se me irrito la piel con el tonico que compre",
+    "imagen": null,
+    "intencion": "alerta_seguridad",
+    "confianza_intencion": 1.0,
+    "entidades": {
+      "producto": "tonico"
+    },
+    "info_imagen": null,
+    "bot": "Lamento escuchar eso. Por tu seguridad suspende el uso del producto de inmediato, enjuaga la zona con agua tibia y evita el sol directo. Te voy a canalizar con una persona del equipo para dar seguimiento a tu caso; esto no sustituye una valoracion con un dermatologo."
+  },
+  {
+    "usuario": "Cual es la capital de Francia",
+    "imagen": null,
+    "intencion": "fallback",
+    "confianza_intencion": 0.9674824719920685,
+    "entidades": {},
+    "info_imagen": null,
+    "bot": "No estoy segura de haber entendido bien. Puedo ayudarte con rutinas, ingredientes, precios, envios o cambios/devoluciones. Sobre cual quieres que te ayude?"
+  },
+  {
+    "usuario": "Que rutina me recomiendan?",
+    "imagen": "/home/claude/proyecto2/imagenes_raw/Oily-Dry-Skin-Types/test/dry/dry_10583924a54a7cbcf5d0_jpg.rf.7c4cb0ac9522f3a0faaf230527e1abe9.jpg",
+    "intencion": "consultar_rutina",
+    "confianza_intencion": 0.9891130622988785,
+    "entidades": {
+      "tipo_piel": "normal"
+    },
+    "info_imagen": {
+      "tipo_piel_predicho": "normal",
+      "confianza": 0.7144998908042908
+    },
+    "bot": "Por la foto que mandaste, tu piel se ve tipo normal (confianza 71%). Para piel normal: Dia: limpiador suave, tonico, serum ligero de antioxidantes y protector solar. Noche: limpieza, serum hidratante y crema ligera; el objetivo es mantener el equilibrio, no corregir nada en particular."
+  },
+  {
+    "usuario": "Que rutina me recomiendan?",
+    "imagen": "/home/claude/proyecto2/imagenes_raw/Oily-Dry-Skin-Types/test/oily/oily_05138e4fe4f2a43e40c7_jpg.rf.6622355e822a255810cc22f6b7ea1cdb.jpg",
+    "intencion": "consultar_rutina",
+    "confianza_intencion": 0.9891130622988785,
+    "entidades": {
+      "tipo_piel": "seca"
+    },
+    "info_imagen": {
+      "tipo_piel_predicho": "seca",
+      "confianza": 0.46892306208610535
+    },
+    "bot": "Por la foto que mandaste, tu piel se ve tipo seca (confianza 47%). Para piel seca: Dia: limpiador cremoso, tonico hidratante, serum de acido hialuronico, crema rica y protector solar. Noche: doble limpieza, serum y crema nutritiva."
+  },
+  {
+    "usuario": "Que rutina me recomiendan?",
+    "imagen": "/home/claude/proyecto2/imagenes_raw/Oily-Dry-Skin-Types/test/normal/normal_0005dc5d1e4f6d3d56e7_jpg.rf.ff8e6e61a5b97e8377c08326ecfa3f32.jpg",
+    "intencion": "consultar_rutina",
+    "confianza_intencion": 0.9891130622988785,
+    "entidades": {
+      "tipo_piel": "seca"
+    },
+    "info_imagen": {
+      "tipo_piel_predicho": "seca",
+      "confianza": 0.6334879398345947
+    },
+    "bot": "Por la foto que mandaste, tu piel se ve tipo seca (confianza 63%). Para piel seca: Dia: limpiador cremoso, tonico hidratante, serum de acido hialuronico, crema rica y protector solar. Noche: doble limpieza, serum y crema nutritiva."
+  },
+  {
+    "usuario": "Gracias, hasta luego",
+    "imagen": null,
+    "intencion": "despedida",
+    "confianza_intencion": 0.9848115296997875,
+    "entidades": {},
+    "info_imagen": null,
+    "bot": "Gracias por escribir a Seoul Glow. Que tengas un dia con mucho glow."
+  }
+]

@@ -1,0 +1,53 @@
+﻿texto,intencion_real,intencion_predicha_nb,intencion_predicha_svm,correcto_mejor_modelo
+cuant cuest exfoli acid salicil,consultar_precio,consultar_precio,consultar_precio,True
+pued cambi direccion envi,consultar_envio,soporte_posventa,consultar_envio,True
+hol equip seoul glow,saludo,saludo,saludo,True
+preci manej serum vitamin c,consultar_precio,consultar_precio,consultar_precio,True
+perfect graci,despedida,despedida,despedida,True
+piel gras resec inviern hag,consultar_rutina,consultar_rutina,consultar_rutina,True
+recibi product equivoc,soporte_posventa,soporte_posventa,soporte_posventa,True
+seri favorit,fallback,consultar_rutina,fallback,True
+diferent bha aha,consultar_ingredientes,consultar_ingredientes,fallback,False
+quier report problem orden,soporte_posventa,soporte_posventa,soporte_posventa,True
+buen aha piel sec,consultar_ingredientes,consultar_rutina,consultar_rutina,False
+cuant,fallback,consultar_envio,consultar_precio,False
+hag devolu,soporte_posventa,soporte_posventa,soporte_posventa,True
+tien envi gratis ciert mont,consultar_envio,consultar_envio,consultar_envio,True
+pued ayud tare matemat,fallback,saludo,fallback,True
+opin nuev telefon sali,fallback,consultar_envio,fallback,True
+hol pued atend,saludo,saludo,saludo,True
+preci tien protector sol gel,consultar_precio,consultar_precio,consultar_precio,True
+colagen crem realment funcion,consultar_ingredientes,consultar_precio,consultar_precio,False
+hol nuev aqui,saludo,saludo,saludo,True
+cuant sal mascarill arcill,consultar_precio,consultar_precio,consultar_precio,True
+hac mantec karit labial,consultar_ingredientes,consultar_ingredientes,consultar_ingredientes,True
+acid kojic aclar manch,consultar_ingredientes,consultar_ingredientes,consultar_ingredientes,True
+cuant cuest envi cancun,consultar_envio,consultar_envio,consultar_envio,True
+cuant cuest hidrat acid hialuron,consultar_precio,consultar_ingredientes,consultar_precio,True
+empaqu lleg rot,soporte_posventa,soporte_posventa,soporte_posventa,True
+cuant tard envi cdmx,consultar_envio,consultar_envio,consultar_envio,True
+gan mundial pas,fallback,consultar_rutina,consultar_rutina,False
+sirv acid azel,consultar_ingredientes,consultar_ingredientes,consultar_ingredientes,True
+pued ayud curriculum,fallback,saludo,fallback,True
+necesit rutin piel sensibl rojez,consultar_rutina,consultar_rutina,consultar_rutina,True
+buen combin vitamin c protector sol,consultar_ingredientes,consultar_precio,consultar_precio,False
+solicit reembols,soporte_posventa,soporte_posventa,soporte_posventa,True
+rutin recomiend piel sec sensibl,consultar_rutina,consultar_rutina,consultar_rutina,True
+numer ped lleg,soporte_posventa,soporte_posventa,soporte_posventa,True
+qued clar graci,despedida,despedida,despedida,True
+sirv acid lactic,consultar_ingredientes,consultar_ingredientes,consultar_ingredientes,True
+val graci tod,despedida,despedida,despedida,True
+cuant sal set inici corean,consultar_precio,consultar_precio,consultar_precio,True
+piel mixt zon t grasos rutin convien,consultar_rutina,consultar_rutina,consultar_rutina,True
+buen noch,saludo,saludo,saludo,True
+pas deb segu rutin skincar,consultar_rutina,consultar_rutina,consultar_rutina,True
+hac entreg fin seman,consultar_envio,consultar_envio,consultar_envio,True
+rutin buen piel acne,consultar_rutina,consultar_rutina,consultar_rutina,True
+organiz rutin skincar corean,consultar_rutina,consultar_rutina,consultar_rutina,True
+tod graci,despedida,despedida,despedida,True
+necesit rutin simpl tiemp,consultar_rutina,consultar_rutina,consultar_rutina,True
+hey hol,saludo,saludo,saludo,True
+hol buen,saludo,saludo,saludo,True
+hac envi doming,consultar_envio,consultar_envio,consultar_envio,True
+amabl pront,despedida,consultar_ingredientes,fallback,False
+hol primer vez escrib,saludo,saludo,saludo,True

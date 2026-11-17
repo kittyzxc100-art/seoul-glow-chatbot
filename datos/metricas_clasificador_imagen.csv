@@ -1,0 +1,2 @@
+modelo,accuracy,precision_macro,recall_macro,f1_macro
+ResNet50 transfer learning + fine-tuning,0.41044776119402987,0.39272774327122156,0.3995560936238902,0.39239577741993203

@@ -1,0 +1,3 @@
+﻿,accuracy,precision_macro,recall_macro,f1_macro
+SVM (kernel lineal),0.8654,0.8917,0.8708,0.8639
+Naive Bayes,0.7692,0.6881,0.7615,0.7168
