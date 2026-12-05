@@ -43,11 +43,25 @@ def _iniciar_api_en_hilo_de_fondo():
     hilo.start()
     # Pequenia espera a que el servidor quede listo antes de la primera
     # llamada real (evita una falla de conexion en la primera interaccion).
+    #
+    # OJO: en un despliegue nuevo (donde el modelo de imagen todavia no
+    # esta en disco), esta PRIMERA llamada a /health puede disparar, dentro
+    # del mismo request, la descarga del modelo (~133MB) desde el GitHub
+    # Release (ver inferencia_imagen.modelo_disponible). Eso tarda bastante
+    # mas que un health check normal: el timeout por intento es generoso
+    # (3 minutos) y se atrapan tanto errores de conexion (el servidor
+    # todavia no levanta el socket, dura menos de un segundo) como timeouts
+    # de lectura (el socket ya acepto la conexion pero la respuesta tarda
+    # porque esta descargando/cargando el modelo). Sin esto, la primera vez
+    # que corre en un despliegue limpio la app entera truena con un
+    # ReadTimeout sin atrapar (encontrado al desplegar de verdad en
+    # Streamlit Community Cloud, no en este sandbox, donde el modelo ya
+    # estaba en disco en todas las pruebas anteriores).
     for _ in range(30):
         try:
-            requests.get(f"http://127.0.0.1:{PUERTO_API_INTERNA}/health", timeout=1)
+            requests.get(f"http://127.0.0.1:{PUERTO_API_INTERNA}/health", timeout=180)
             break
-        except requests.exceptions.ConnectionError:
+        except (requests.exceptions.ConnectionError, requests.exceptions.Timeout):
             time.sleep(0.5)
     return True
 

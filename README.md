@@ -7,6 +7,8 @@ intencion), vision por computadora (clasificador de tipo de piel) y un
 agente inteligente hibrido, servidos como una aplicacion web (Streamlit +
 API REST en Flask).
 
+**App desplegada:** https://seoul-glow-chatbot-pt2mxgnhbjhfgb2aixgwsq.streamlit.app
+
 ## Estructura del repositorio
 
 ```
@@ -38,7 +40,6 @@ build_doc/    - script que genera documento_final_proyecto.docx/.pdf a partir de
 documento_final_borrador.md   - fuente (markdown) del documento tecnico final
 documento_final_proyecto.pdf  - documento tecnico final (entregable)
 documento_final_proyecto.docx - mismo documento, editable en Word
-guion_video_demo.md           - guion para el video de demostracion
 requirements.txt
 .streamlit/config.toml
 ```

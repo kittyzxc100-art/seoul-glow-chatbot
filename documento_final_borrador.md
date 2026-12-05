@@ -1,7 +1,7 @@
 # Proyecto Final: Seoul Glow, asistente inteligente de skincare
 **Iris Bringas - AL07302962 - Programacion para la Inteligencia Artificial - Prof. Mackenson Polche**
 
-*Las metricas, capturas y resultados de este documento son siempre los reales obtenidos al correr el sistema, nunca estimados ni redondeados para verse mejor. Al cierre de este borrador solo queda pendiente un dato: la URL publica final de Streamlit Community Cloud, que depende de un paso que le corresponde a Iris (crear la cuenta y desplegar).*
+*Las metricas, capturas y resultados de este documento son siempre los reales obtenidos al correr el sistema, nunca estimados ni redondeados para verse mejor, incluyendo la URL publica final y su verificacion en vivo (seccion 7.4).*
 
 ---
 
@@ -520,12 +520,34 @@ Python 3.11 o 3.12 antes de desplegar (instrucciones exactas en
 
 ### 7.4 URL publica
 
-**Pendiente de que Iris complete el despliegue** (crear el GitHub Release
-del modelo y desplegar en Streamlit Community Cloud; pasos exactos en
-`README.md`). Todo lo que depende de este equipo de trabajo (codigo,
-pruebas, documentacion de los pasos) ya esta listo; lo que falta es una
-accion que solo la duenia de las cuentas de GitHub y Streamlit puede
-hacer.
+**URL publica:** https://seoul-glow-chatbot-pt2mxgnhbjhfgb2aixgwsq.streamlit.app
+
+Desplegada en Streamlit Community Cloud (Python 3.11, main file path
+`codigo/app.py`), con el modelo de imagen distribuido aparte como
+asset del GitHub Release (tag `modelo-imagen-v2`) descrito en 7.3.
+
+**Un bug real encontrado solo al desplegar de verdad (no en el sandbox
+de desarrollo):** `app.py` levanta la API de Flask en un hilo de fondo
+y espera una respuesta rapida de `/health` antes de continuar. En este
+sandbox esa espera siempre fue casi instantanea porque el modelo ya
+estaba guardado en disco desde el entrenamiento. En un despliegue
+limpio, donde el modelo todavia no existe en el servidor, esa misma
+llamada a `/health` dispara la descarga del modelo (~133 MB) dentro del
+mismo request, tardando mucho mas de lo que el codigo esperaba; la
+conexion si se establecia (no era un error de conexion), asi que el
+`ReadTimeout` no quedaba atrapado y tronaba toda la app. Se diagnostico
+con el traceback real que entrega Streamlit Cloud, se reprodujo el caso
+con un servidor Flask minimo antes de tocar el codigo de produccion
+(confirmando que la version anterior si fallaba y la corregida ya no),
+y se corrigio el margen de espera y el tipo de excepcion atrapada en
+`app.py`.
+
+**Verificacion real contra el despliegue ya corregido:** se subio una
+foto por el chat (en produccion, no en local) y fue clasificada como
+piel grasa con 93% de confianza; por estar arriba del umbral de 60%, el
+agente entrego la rutina directamente sin pedir confirmacion, mostrando
+el razonamiento de la capa deliberativa en el expander correspondiente,
+tal como se diseño.
 
 ---
 
@@ -612,17 +634,93 @@ pidiendo rutina para "piel mixta" se resuelve normal por la capa
 deliberativa, confirmando que la alerta no deja residuos que afecten
 turnos futuros.
 
-Nota honesta sobre esta evidencia: es evidencia real de consola/API
-(peticiones y respuestas capturadas tal cual las devolvio el sistema), no
-una captura de pantalla del navegador. El entorno de desarrollo de este
-proyecto no tiene una interfaz grafica para fotografiar el navegador real
-contra el modelo final; una captura de pantalla de la interfaz de
-Streamlit, si se quiere incluir, se puede tomar directamente por Iris una
-vez desplegado (util tambien para el video de demostracion).
+Nota sobre esta evidencia: los casos 1 a 3 son evidencia real de
+consola/API (peticiones y respuestas capturadas tal cual las devolvio el
+sistema), capturada antes de tener ya el despliegue final en vivo. Una
+vez desplegado, se repitio el caso de alta confianza directamente contra
+la interfaz web real (no solo contra la API):
+
+![Captura real de la interfaz desplegada](graficas/captura_app_desplegada.png)
+
+Captura real de la interfaz ya desplegada en Streamlit Community Cloud:
+foto subida, prediccion "grasa" con 93% de confianza, arriba del umbral
+de 60%.
 
 ---
 
-## 9. Conclusiones y trabajo futuro
+## 9. Validacion tecnica: desempeno, escalabilidad, mantenibilidad e implicaciones eticas
+
+Esta seccion conecta explicitamente los cuatro aspectos de validacion
+tecnica con los resultados y evidencias ya obtenidos en las secciones
+anteriores, en vez de repetirlos sin conectarlos.
+
+### 9.1 Desempeno
+
+- NLP: 86.54% de accuracy (SVM, seccion 6.1), sin degradacion respecto al
+  Avance 2.
+- Vision: 41.04% a 44.03% de accuracy tras reentrenar con el dataset
+  completo (seccion 6.2). El barrido de umbral (seccion 6.3) muestra que,
+  en el punto de operacion elegido (0.60), lo que el agente responde
+  directo es correcto el 49.2% de las veces, notablemente mas que el
+  39.7% que se obtendria si nunca se confirmara.
+- Desempeno bajo condiciones reales de arranque, no solo en pruebas
+  aisladas: el bug de ReadTimeout (seccion 7.4) es evidencia real. En un
+  despliegue limpio, la primera llamada a `/health` dispara la descarga
+  del modelo (~133MB) de forma sincrona, y el timeout original de 1
+  segundo por intento no alcanzaba a cubrir ese caso, tronando la app
+  completa. El problema se reprodujo con un servidor de prueba minimo
+  antes de tocar el codigo de produccion, y se corrigio ampliando el
+  timeout por intento a 180 segundos.
+
+### 9.2 Escalabilidad
+
+- La arquitectura actual corre en un solo proceso (seccion 7.2):
+  Streamlit Community Cloud, en su capa gratuita, levanta un unico
+  proceso por aplicacion, y dentro de ese proceso `app.py` arranca la API
+  de Flask en un hilo de fondo. Esto funciona bien para una demo o un
+  numero pequenio de clientas simultaneas, pero no escala indefinidamente:
+  todas las peticiones compiten por el mismo proceso e hilo.
+- Que cambiaria para escalar de verdad: separar la API de Flask en su
+  propio servicio desplegado aparte (ya esta disenada como un servicio
+  REST independiente, `logica_ia.py` no depende de Streamlit para nada),
+  lo que permitiria escalarla horizontalmente sin tocar el frontend;
+  agregar cache para fotos repetidas o mensajes frecuentes; y mover el
+  modelo de imagen a un endpoint de inferencia administrado si el trafico
+  creciera, en vez de cargarlo en el mismo proceso que sirve el frontend.
+- La descarga del modelo desde el GitHub Release (seccion 7.3) ya es un
+  primer paso en esa direccion: el modelo no vive en el repositorio de
+  codigo, se obtiene aparte.
+
+### 9.3 Mantenibilidad
+
+- El codigo esta dividido por responsabilidad, no en un solo archivo (ver
+  mapa de componentes, seccion 3.1): `intenciones.py` y
+  `preprocesamiento.py` son la base de conocimiento y el preprocesamiento
+  de texto, `chatbot_v2.py` y `clasificador_imagen_v2/v3.py` son los dos
+  modelos entrenados, `agente.py` es la unica pieza que decide,
+  `logica_ia.py` es el punto unico donde se cargan los modelos, y
+  `api.py`/`app.py` son las dos capas de interfaz (REST y web). Esta
+  separacion es la que permitio reentrenar solo el clasificador de imagen
+  para este Proyecto Final sin tocar el resto del sistema.
+- Las pruebas funcionales (seccion 8) se corrieron contra el sistema real
+  (API, agente, clasificador end-to-end), no contra mocks, asi que
+  detectan regresiones reales si algo se rompe al modificar un modulo.
+- El README documenta el paso de despliegue que no es obvio (fijar Python
+  3.11/3.12 manualmente en Streamlit Community Cloud, seccion 7.3), para
+  que la proxima persona que despliegue esto no tenga que re-descubrir el
+  mismo problema.
+
+### 9.4 Implicaciones eticas
+
+Este aspecto se desarrolla en su propia seccion completa (seccion 5:
+contexto de uso, gobernanza de datos, diseno del modelo, supervision
+humana, monitoreo continuo, explicabilidad con Grad-CAM, y mejora
+responsable), en vez de resumirse de nuevo aqui para no duplicar
+contenido.
+
+---
+
+## 10. Conclusiones y trabajo futuro
 
 Este proyecto integro, en una sola aplicacion web desplegada, las tres
 piezas construidas a lo largo del curso: deteccion de intencion por texto
