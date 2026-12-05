@@ -1,0 +1,6 @@
+# El modelo de imagen entrenado pesa ~133 MB y supera el limite practico
+# de GitHub para repos normales. Se regenera corriendo:
+#   python3 codigo/clasificador_imagen.py
+modelos/*.keras
+__pycache__/
+*.pyc

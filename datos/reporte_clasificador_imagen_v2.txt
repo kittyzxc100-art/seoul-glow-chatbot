@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+         dry      0.321     0.257     0.286        35
+      normal      0.548     0.576     0.562        59
+        oily      0.364     0.400     0.381        40
+
+    accuracy                          0.440       134
+   macro avg      0.411     0.411     0.410       134
+weighted avg      0.434     0.440     0.436       134

@@ -1,0 +1,56 @@
+digraph arquitectura {
+    rankdir=TB;
+    fontname="Helvetica";
+    bgcolor="white";
+    node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", color="#800F2F", fontcolor="#2B2B2B"];
+    edge [fontname="Helvetica", fontsize=10, color="#555555"];
+
+    cliente [label="Clienta (navegador)", shape=ellipse, fillcolor="#FFF0F3"];
+
+    subgraph cluster_front {
+        label="Frontend: app.py (Streamlit)";
+        style="rounded"; color="#C9184A"; fontsize=13;
+        front [label="Chat + subir foto + panel de metricas\n(st.session_state por visitante)", fillcolor="#FFE3EA"];
+    }
+
+    subgraph cluster_api {
+        label="Backend REST: api.py (Flask)";
+        style="rounded"; color="#C9184A"; fontsize=13;
+        api [label="/chat  /predict-image\n/health  /metrics  /nueva-sesion", fillcolor="#FFE3EA"];
+    }
+
+    subgraph cluster_logica {
+        label="logica_ia.py (cerebro compartido, se carga UNA vez)";
+        style="rounded"; color="#C9184A"; fontsize=13;
+        sesiones [label="Una instancia de AgenteSeoulGlow\npor session_id (memoria aislada por clienta)", fillcolor="#FFE3EA"];
+        metricas [label="Metricas + logging\n(solicitudes, errores, latencia, confianza)", fillcolor="#FFE3EA"];
+    }
+
+    subgraph cluster_agente {
+        label="agente.py -- Agente hibrido";
+        style="rounded"; color="#800F2F"; fontsize=13;
+        reactiva [label="CAPA REACTIVA\nalerta_seguridad (regla fija)\nsin cambios desde Avance 1", fillcolor="#F6D9DF"];
+        deliberativa [label="CAPA DELIBERATIVA (con objetivo + memoria)\nintencion + entidades + umbral de confianza\nAgenteConObjetivos (Tema 12)", fillcolor="#F6D9DF"];
+        memoria [label="memoria (self.memoria)\ntipo de piel ya confirmado en la sesion", shape=note, fillcolor="#FFF0F3"];
+    }
+
+    subgraph cluster_modelos {
+        label="Modelos entrenados (herramientas del agente)";
+        style="rounded"; color="#555555"; fontsize=13;
+        texto [label="Clasificador de intencion\nTF-IDF + SVM (Avance 2)\n86.5% accuracy", fillcolor="#EFEFEF"];
+        imagen [label="Clasificador de tipo de piel\nResNet50 transfer learning (v2)\ndataset completo + umbral de confianza", fillcolor="#EFEFEF"];
+    }
+
+    humano [label="Persona del equipo\n(escalacion de seguridad)", shape=ellipse, fillcolor="#FFF0F3"];
+
+    cliente -> front [label="HTTPS"];
+    front -> api [label="requests (HTTP interno)"];
+    api -> sesiones;
+    api -> metricas;
+    sesiones -> reactiva [label="1. revisa primero"];
+    reactiva -> deliberativa [label="si no hay alerta", style=dashed];
+    deliberativa -> texto [label="usa"];
+    deliberativa -> imagen [label="usa, si hay foto"];
+    deliberativa -> memoria [dir=both, label="lee/escribe"];
+    reactiva -> humano [label="si hay alerta: escala"];
+}

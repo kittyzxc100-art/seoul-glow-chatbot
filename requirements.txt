@@ -1,0 +1,26 @@
+
+# Dependencias del Proyecto Final (Seoul Glow). Probadas en este entorno de
+# desarrollo con las versiones indicadas. Se usa tensorflow-cpu (no
+# tensorflow a secas) para mantener el tamanio de instalacion lo mas chico
+# posible: Streamlit Community Cloud (capa gratuita) tiene limite de RAM y
+# de tiempo de build, y aqui no se usa GPU de todas formas.
+streamlit==1.68.0
+flask==3.1.3
+requests>=2.31
+tensorflow-cpu==2.22.0
+scikit-learn==1.9.1
+joblib==1.6.0
+nltk==3.10.4
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+werkzeug>=3.0
+
+# pandas SI hace falta en tiempo de ejecucion (chatbot_v1.py la usa y
+# chatbot_v2.py importa de chatbot_v1.py), aunque a simple vista parezca
+# que solo la necesitan los scripts de entrenamiento. Se verifico revisando
+# la cadena real de imports, no se adivino.
+#
+# matplotlib, seaborn y h5py SI quedan fuera: esos solo los usan los
+# scripts de ENTRENAMIENTO (clasificador_imagen_v2.py,
+# convertir_pesos_resnet50.py), que no corren en el servidor desplegado.

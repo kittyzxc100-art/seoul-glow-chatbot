@@ -114,6 +114,14 @@ TIPO_PIEL = {
     "mixta": ["mixta", "combinada"],
     "sensible": ["sensible", "reactiva", "que se irrita facil"],
     "con_acne": ["acne", "granos", "espinillas", "barros"],
+    # Agregado en el Avance 2: el dataset de imagenes real que se consiguio
+    # (Kaggle, "Oily, Dry and Normal Skin Types Dataset") distingue piel
+    # "normal" como su propia clase, que el Avance 1 no tenia. Se agrega
+    # aqui como una categoria mas de tipo_piel (mismo patron que las otras
+    # cinco) en vez de forzarla dentro de una categoria existente que no le
+    # queda, siguiendo la idea original de intenciones.py de que agregar una
+    # categoria es editar datos, no tocar la logica del motor.
+    "normal": ["normal", "equilibrada", "balanceada", "sin problemas particulares"],
 }
 
 PRODUCTOS = {
@@ -173,6 +181,13 @@ RUTINAS = {
         "Dia: limpiador con acido salicilico, tonico, serum con "
         "niacinamida y protector solar oil-free. Noche: doble limpieza, "
         "tratamiento puntual y crema ligera."
+    ),
+    # Rutina agregada junto con la categoria "normal" (ver TIPO_PIEL arriba).
+    "normal": (
+        "Dia: limpiador suave, tonico, serum ligero de antioxidantes y "
+        "protector solar. Noche: limpieza, serum hidratante y crema "
+        "ligera; el objetivo es mantener el equilibrio, no corregir nada "
+        "en particular."
     ),
 }
 

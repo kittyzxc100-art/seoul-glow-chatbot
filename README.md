@@ -1,93 +1,104 @@
-# Asistente virtual de Seoul Glow
+# Seoul Glow - Proyecto Final
 
-Chatbot basado en reglas (Python 3 + NLTK) para **Seoul Glow**, una boutique
-en linea de skincare coreano. Responde las preguntas repetitivas que antes
-saturaban el WhatsApp/Instagram del negocio: rutinas segun tipo de piel,
-que hacen ciertos ingredientes, precios, tiempos de envio y cambios o
-devoluciones. Si detecta palabras de una posible reaccion en la piel,
-no da una recomendacion automatica: canaliza el caso a una persona.
-
-Proyecto academico — Avance de proyecto 1, materia *Desarrollo de
-aplicaciones con inteligencia artificial*, Universidad Tecmilenio.
-Autora: Iris Bringas (matricula AL07302962).
-
-## Que hace
-
-1. **Preprocesa** el mensaje: minusculas, quita acentos, tokeniza con
-   `nltk.tokenize.RegexpTokenizer` y reduce cada palabra a su raiz con
-   `nltk.stem.SnowballStemmer("spanish")`.
-2. **Detecta la intencion**: compara las raices del mensaje contra un
-   vocabulario de raices por intencion (interseccion de conjuntos) y
-   se queda con la de mas coincidencias; si ninguna llega al umbral,
-   regresa `fallback`.
-3. **Extrae entidades** (tipo de piel, producto, ingrediente, numero de
-   pedido) con diccionarios de sinonimos y una expresion regular.
-4. **Responde** combinando la intencion detectada con las entidades
-   encontradas y datos reales del negocio (precios, rutinas,
-   informacion de ingredientes).
-5. Si el mensaje contiene palabras asociadas a una reaccion en la piel,
-   se salta la clasificacion normal y canaliza el caso a una persona.
-
-## Por que NLTK sin descargar corpus
-
-El patron visto en clase usa `nltk.word_tokenize()` y
-`nltk.corpus.stopwords`, que requieren descargar `punkt_tab` y
-`stopwords` la primera vez. En el entorno donde desarrolle y probe este
-proyecto esa descarga automatica no estaba disponible, asi que adapte el
-pipeline con dos piezas de NLTK puramente algoritmicas que no dependen de
-un corpus descargado (`RegexpTokenizer` y `SnowballStemmer`) y una lista
-de stopwords en espaniol definida a mano. La logica de deteccion
-(interseccion de raices) es la misma que se explico en clase.
+Asistente inteligente de skincare para Seoul Glow (boutique en linea de
+K-beauty), Proyecto Final de la materia Programacion para la Inteligencia
+Artificial. Integra procesamiento de lenguaje natural (deteccion de
+intencion), vision por computadora (clasificador de tipo de piel) y un
+agente inteligente hibrido, servidos como una aplicacion web (Streamlit +
+API REST en Flask).
 
 ## Estructura del repositorio
 
 ```
-seoul-glow-chatbot/
-├── README.md                  este archivo
-├── chatbot.ipynb               cuaderno de Colab, ya ejecutado de principio a fin
-├── intenciones.py               base de conocimiento (intenciones, entidades, precios, rutinas)
-├── chatbot.py                    motor del chatbot (preprocesar, detectar_intencion, extraer_entidades, responder)
-├── make_diagramas.py             genera los diagramas de arquitectura y de flujo
-├── diagrama_arquitectura.png
-├── diagrama_flujo.png
-├── ejecutar_pruebas.py            corre 12 conversaciones y calcula metricas
-├── casos.csv                      resultado de esa corrida (mensaje, intencion detectada, esperada, correcto)
-└── evidencia_ejecucion.txt        salida real de ejecutar_pruebas.py
+codigo/
+  intenciones.py             - base de conocimiento (intenciones, rutinas, precios)
+  chatbot_v1.py               - version con reglas (Avance 1)
+  chatbot_v2.py                - version con clasificadores entrenados (Avance 2)
+  clasificador_texto.py       - entrenamiento del clasificador de intencion (TF-IDF + SVM)
+  preprocesamiento.py         - tokenizacion/normalizacion/stopwords/stemming
+  clasificador_imagen_v2.py   - entrenamiento del clasificador de imagen (Proyecto Final)
+  inferencia_imagen.py        - carga y usa el clasificador de imagen ya entrenado
+  agente.py                   - AGENTE HIBRIDO (Proyecto Final): capa reactiva + deliberativa
+  logica_ia.py                 - backend compartido: sesiones, metricas, logging
+  api.py                        - API REST (Flask)
+  app.py                        - frontend (Streamlit)
+  analizar_umbral.py / grad_cam.py - scripts de analisis (no corren en el servicio desplegado)
+  modelos/                      - copia de los .joblib que chatbot_v2.py espera en esta ruta
+                                  exacta (no es el modelo de imagen, ese va en el modelos/
+                                  de la raiz, ver abajo)
+
+modelos/      - modelos entrenados: los .joblib del clasificador de texto SI estan aqui;
+                el .keras del clasificador de imagen (~133 MB) NO esta aqui, se sube
+                aparte como GitHub Release (ver seccion de abajo)
+datos/        - metricas y reportes (csv/txt) de cada modelo entrenado
+graficas/     - matrices de confusion, curvas de entrenamiento, Grad-CAM, diagrama de arquitectura
+entrega/      - entrega original del Avance de proyecto 2 (sin tocar, referencia historica)
+build_doc/    - script que genera documento_final_proyecto.docx/.pdf a partir del markdown
+
+documento_final_borrador.md   - fuente (markdown) del documento tecnico final
+documento_final_proyecto.pdf  - documento tecnico final (entregable)
+documento_final_proyecto.docx - mismo documento, editable en Word
+guion_video_demo.md           - guion para el video de demostracion
+requirements.txt
+.streamlit/config.toml
 ```
 
-## Como correrlo
+## Importante al desplegar en Streamlit Community Cloud
 
-**En Google Colab:** abre `chatbot.ipynb` y corre todas las celdas en
-orden (Entorno de ejecucion -> Ejecutar todas). No necesita instalar nada
-fuera de lo que ya trae Colab.
+Al crear la app ahi, en **"Advanced settings"** (antes de darle "Deploy"),
+elegir manualmente **Python 3.11 o 3.12**. Community Cloud NO respeta un
+archivo `runtime.txt` para esto (se ignora), y su version por defecto en
+este momento (Python 3.14) todavia no es compatible con TensorFlow ni con
+la version de Streamlit que usa este proyecto. Si no se elige la version
+de Python a mano en ese dialogo, el despliegue falla.
 
-**En terminal / VS Code:**
+## Correr en local
 
 ```bash
-pip install nltk pandas --break-system-packages
-python3 chatbot.py              # chat interactivo
-python3 ejecutar_pruebas.py     # corre las 12 conversaciones de prueba y muestra metricas
+pip install -r requirements.txt
+cd codigo
+streamlit run app.py
 ```
 
-## Resultados de la ultima corrida de pruebas
+`app.py` levanta la API de Flask en un hilo de fondo automaticamente (para
+que un solo proceso de Streamlit Community Cloud alcance para todo). Si se
+prefiere correr la API aparte (dos terminales, util para depurar), definir
+la variable de entorno `API_URL` antes de `streamlit run app.py`:
 
-12 conversaciones (las 7 intenciones + alerta de seguridad + 2 mensajes
-fuera de alcance):
+```bash
+cd codigo
+python3 api.py                          # terminal 1, puerto 5000 por defecto
+API_URL=http://localhost:5000 streamlit run app.py   # terminal 2
+```
 
-- **Precision de intencion:** 92% (11/12)
-- **Tasa de fallback:** 8%
-- Unico error: *"Quiero cancelar mi contrato de telefonia"* se clasifico
-  como `soporte_posventa` en vez de `fallback`, porque la raiz de
-  "cancelar" tambien aparece en los ejemplos de esa intencion. Ver el
-  analisis completo en el documento del Avance 1.
+## El modelo de imagen (clasificador_imagen_resnet50_v2.keras)
 
-## Limitaciones conocidas y mejoras para el Avance 2
+Este archivo pesa cerca de 133 MB, arriba del limite de 100 MB de un push
+normal de git (y de la subida por arrastrar-y-soltar de GitHub). Por eso
+NO vive en este repositorio de git. En vez de eso:
 
-- El bot no entiende negaciones ni contexto entre turnos (cada mensaje se
-  clasifica de forma independiente).
-- Una palabra compartida entre intenciones puede generar una clasificacion
-  incorrecta (ver el error de arriba).
-- Para el Avance 2: agregar palabras que excluyan una intencion aunque
-  haya coincidencia de raiz, subir el umbral minimo de coincidencias, y
-  dar memoria de los ultimos turnos para manejar seguimientos
-  ("y en esa misma tienen de seca?").
+1. Se sube UNA sola vez como archivo adjunto ("asset") de un GitHub
+   Release de este mismo repositorio, con el tag exacto `modelo-imagen-v2`.
+2. `inferencia_imagen.py` lo descarga automaticamente la primera vez que
+   arranca la app, si no lo encuentra ya guardado localmente.
+
+Pasos para publicar el Release (una sola vez, desde el navegador):
+
+1. En la pagina del repositorio en GitHub, ir a **Releases** (barra
+   lateral derecha) y despues **Create a new release** (o **Draft a new
+   release**).
+2. En **Choose a tag**, escribir exactamente `modelo-imagen-v2` y elegir
+   "Create new tag: modelo-imagen-v2 on publish".
+3. Poner un titulo, por ejemplo "Modelo de clasificador de imagen v2".
+4. Arrastrar el archivo `clasificador_imagen_resnet50_v2.keras` (que esta
+   en la carpeta `modelos/` de este proyecto) al area de "Attach binaries
+   by dropping them here".
+5. Dar clic en **Publish release**.
+
+## Reentrenar el clasificador de imagen desde cero
+
+Requiere el dataset de Kaggle ("Oily, Dry and Normal Skin Types Dataset")
+descomprimido en `../dataset_raw/Oily-Dry-Skin-Types/` (train/valid/test) y
+los pesos de ImageNet convertidos (`pretrained/convertir_pesos_resnet50.py`,
+ver docstring de ese archivo para el porque de la conversion manual).
+Despues: `python3 codigo/clasificador_imagen_v2.py`.

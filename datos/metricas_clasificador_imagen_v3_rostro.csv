@@ -1,0 +1,2 @@
+modelo,accuracy,precision_macro,recall_macro,f1_macro,umbral_confianza,pct_predicciones_seguras,accuracy_predicciones_seguras,pct_predicciones_inciertas,accuracy_predicciones_inciertas_sin_confirmar,n_train_imagenes
+"ResNet50 transfer learning + fine-tuning (v3, dataset completo + recorte de rostro)",0.44776119402985076,0.4115785132487885,0.41589991928974984,0.40498533724340174,0.6,46.26865671641791,0.5161290322580645,53.73134328358209,0.3888888888888889,2756

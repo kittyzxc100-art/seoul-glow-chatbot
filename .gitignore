@@ -1,0 +1,28 @@
+# Dataset crudo y pesos preentrenados: pesan mucho y se consiguen de nuevo
+# con las instrucciones del README, no deben vivir en el repositorio de GitHub.
+dataset_raw/
+pretrained/
+imagenes_raw/
+
+# El modelo de imagen pesa ~133 MB: arriba del limite de 100 MB de un push
+# normal de git. Se sube aparte como asset de un GitHub Release (ver
+# README) y se descarga solo la primera vez que arranca la app
+# (inferencia_imagen.py). NO debe vivir en el repositorio de git.
+modelos/clasificador_imagen_resnet50_v2.keras
+modelos/*.keras
+
+# Subidas temporales de la API (fotos de clientas durante una sesion; se
+# borran solas despues de cada prediccion, pero por si acaso).
+uploads_tmp/
+
+# Logs y metricas locales
+*.log
+entrenamiento_v2.log
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
